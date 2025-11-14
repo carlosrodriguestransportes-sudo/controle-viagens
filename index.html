@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <title>Sistema de Lançamentos de Viagens – WIDE (Fretes + Despesas) — Estilo </title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"> 
+  <style>
+    :root{
+      /* Paleta mais profissional */
+      --bg:#020617;
+      --bg-soft:#020617;
+      --card:#020617;
+      --surface:#0b1220;
+      --ink:#e5e7eb;
+      --muted:#9ca3af;
+      --pri:#22c55e;
+      --pri-soft:#16a34a;
+      --ok:#22c55e;
+      --bad:#f97373;
+      --warn:#facc15;
+      --bd:#1f2937;
+      --shadow: 0 18px 48px rgba(0,0,0,.85);
+      --radius: 10px;
+      --radius-sm:6px;
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    html,body{height:100%}
+    body{
+      margin:0;color:var(--ink);font-size:15px;
+      background:
+        radial-gradient(900px 500px at 0% -10%, rgba(34,197,94,.16) 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 10%, rgba(56,189,248,.12) 0%, transparent 55%),
+        radial-gradient(1200px 800px at 50% 120%, #020617 0%, #000 60%);
+      min-height:100dvh;
+    }
+    .wrap{
+      max-width:1650px;
+      margin:18px auto 28px;
+      padding:0 12px 24px;
+    }
+
+    /* TOPO – estilo sistema de transporte */
+    .top{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+      padding:10px 14px;
+      border-radius:var(--radius);
+      background:linear-gradient(135deg,#22c55e,#0ea5e9);
+      box-shadow:var(--shadow);
+      color:#f9fafb;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;
+      display:grid;place-items:center;
+      background:rgba(15,23,42,.7);
+      border-radius:12px;
+      border:1px solid rgba(148,163,184,.7);
+      box-shadow:0 10px 30px rgba(15,23,42,.9);
+    }
+    .logo svg{width:24px;height:24px;color:#22c55e}
+    h1{
+      font-size:18px;
+      margin:0;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      font-size:11px;
+      opacity:.95;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+    }
+    .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    button{
+      border:1px solid rgba(148,163,184,.6);
+      background:rgba(15,23,42,.96);
+      color:#e5e7eb;
+      border-radius:999px;
+      padding:6px 14px;
+      cursor:pointer;
+      font-size:13px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 10px 24px rgba(15,23,42,.9);
+      backdrop-filter:blur(6px);
+      transition:
+        transform .05s ease,
+        box-shadow .18s ease,
+        background-color .18s ease,
+        border-color .18s ease,
+        opacity .18s ease;
+    }
+    button.primary{
+      background:linear-gradient(135deg,#22c55e,#0ea5e9);
+      border-color:transparent;
+      color:#020617;
+      font-weight:600;
+      box-shadow:0 16px 40px rgba(34,197,94,.5);
+    }
+    button.ghost{
+      background:rgba(15,23,42,.7);
+    }
+    button:hover{
+      transform:translateY(-1px);
+      box-shadow:0 18px 40px rgba(0,0,0,1);
+      opacity:.95;
+    }
+    button:active{
+      transform:translateY(0);
+      box-shadow:0 10px 24px rgba(0,0,0,.9);
+    }
+
+    /* LAYOUT PRINCIPAL */
+    .grid{
+      display:grid;
+      grid-template-columns:2.1fr 1fr;
+      gap:14px;
+    }
+    @media(max-width:1200px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:
+        radial-gradient(circle at 0 0,rgba(34,197,94,.12) 0,transparent 55%),
+        radial-gradient(circle at 110% 0,rgba(56,189,248,.12) 0,transparent 55%),
+        var(--surface);
+      border:1px solid rgba(15,23,42,.95);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .card h2{
+      margin:0;
+      padding:8px 12px;
+      font-size:13px;
+      font-weight:700;
+      background:linear-gradient(90deg,rgba(15,23,42,.95),rgba(15,23,42,.7));
+      border-bottom:1px solid rgba(15,23,42,1);
+      display:flex;
+      align-items:center;
+      gap:6px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:#e5e7eb;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-weight:700;
+      font-size:12px;
+      color:#e5e7eb;
+    }
+    .chip i{
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:#22c55e;
+      box-shadow:0 0 0 3px rgba(34,197,94,.28);
+    }
+
+    .card .content{padding:10px 12px 12px 12px}
+
+    /* Blocos tipo tabela, mas com cara de sistema */
+    .row,
+    .row4{
+      display:grid;
+      gap:10px;
+      margin-bottom:8px;
+      padding:8px 8px 6px;
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(31,41,55,.95);
+      background:radial-gradient(circle at 0 0,rgba(15,23,42,.9) 0,rgba(15,23,42,.96) 40%,#020617 100%);
+    }
+    .row{grid-template-columns:repeat(3,1fr);}
+    .row4{grid-template-columns:repeat(4,1fr);}
+    @media(max-width:900px){
+      .row,.row4{grid-template-columns:1fr;}
+    }
+
+    label{
+      font-size:11px;
+      color:var(--muted);
+      display:block;
+      margin-bottom:3px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    input, textarea, select{
+      width:100%;
+      padding:6px 9px;
+      border-radius:7px;
+      border:1px solid #111827;
+      background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(15,23,42,.98));
+      outline:none;
+      font-size:13px;
+      color:#e5e7eb;
+      box-shadow:0 1px 0 rgba(15,23,42,.9);
+      transition:
+        border-color .16s ease,
+        box-shadow .16s ease,
+        background .16s ease,
+        transform .05s ease;
+    }
+    input[inputmode="numeric"],
+    input[inputmode="decimal"]{
+      text-align:right;
+      font-variant-numeric:tabular-nums;
+      font-feature-settings:"tnum" 1;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      min-width:120px;
+    }
+    input[disabled]{
+      background:rgba(15,23,42,.8);
+      color:#9ca3af;
+      min-width:140px;
+    }
+    textarea{
+      min-height:78px;
+      resize:vertical;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus{
+      border-color:#22c55e;
+      box-shadow:0 0 0 1px rgba(34,197,94,.6);
+    }
+
+    .warn-input{
+      border-color:#f97316 !important;
+      box-shadow:0 0 0 1px rgba(249,115,22,.5);
+      background:linear-gradient(145deg,#422006,#020617);
+    }
+
+    /* Listas de linhas (fretes, despesas, abasts) */
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .item,
+    .item-desp,
+    .item-abast{
+      border:1px solid rgba(31,41,55,.95);
+      border-radius:var(--radius-sm);
+      background:radial-gradient(circle at 0 0,rgba(15,23,42,.98) 0,rgba(15,23,42,1) 40%,#020617 100%);
+      padding:7px 8px 6px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns:4fr 4fr 3fr 0.8fr;
+      gap:8px;
+      align-items:end;
+    }
+    .item-desp{
+      display:grid;
+      grid-template-columns:7fr 3fr 0.8fr;
+      gap:8px;
+      align-items:end;
+    }
+
+    .abast-wrap{
+      overflow-x:auto;
+      padding-bottom:4px;
+    }
+    .item-abast{
+      min-width:1180px;
+      display:grid;
+      grid-template-columns: 1.6fr 3.2fr 1.7fr 1.6fr 1.6fr 1.8fr 1.4fr 1.4fr .7fr;
+      gap:8px;
+      align-items:end;
+    }
+
+    .bar{
+      height:1px;
+      background:linear-gradient(90deg,transparent,#22c55e,transparent);
+      margin:10px 0;
+      border-radius:999px;
+      opacity:.7;
+    }
+
+    .actions{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .footer-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:8px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:rgba(15,23,42,.96);
+      border:1px solid rgba(148,163,184,.5);
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      color:#e5e7eb;
+      box-shadow:0 10px 26px rgba(0,0,0,.9);
+    }
+    .pill i{
+      width:6px;
+      height:6px;
+      border-radius:999px;
+      background:#22c55e;
+      box-shadow:0 0 0 3px rgba(34,197,94,.28);
+    }
+    .pill.positive{
+      border-color:rgba(34,197,94,.9);
+      background:linear-gradient(135deg,rgba(21,128,61,.9),rgba(22,163,74,.9));
+    }
+    .pill.negative{
+      border-color:rgba(248,113,113,.9);
+      background:linear-gradient(135deg,rgba(185,28,28,.95),rgba(248,113,113,.9));
+    }
+
+    .saved{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      max-height:480px;
+      overflow:auto;
+    }
+    .saved .it{
+      border:1px solid rgba(31,41,55,.95);
+      border-radius:var(--radius-sm);
+      padding:7px 9px;
+      background:radial-gradient(circle at 0 0,rgba(15,23,42,.96) 0,rgba(15,23,42,1) 60%,#020617 100%);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:12px;
+    }
+    .muted{color:var(--muted);font-size:11px}
+    .danger{
+      color:#fecaca;
+      border-color:#fecaca;
+      background:linear-gradient(135deg,rgba(185,28,28,.95),rgba(127,29,29,1));
+    }
+
+    .hint{
+      font-size:10px;
+      color:#6b7280;
+      margin-top:4px;
+    }
+
+    .ranking-list{
+      max-height:220px;
+      overflow:auto;
+      margin-top:8px;
+    }
+
+    /* Tema claro do PDF – mantém só pra impressão bonita */
+    body.pdf-light{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --ink:#0b1324;
+      --muted:#6b7280;
+      --pri:#0f766e;
+      --ok:#16a34a;
+      --bad:#dc2626;
+      --warn:#fbbf24;
+      --bd:#e5e7eb;
+      --shadow: 0 4px 10px rgba(15,23,42,.12);
+      background:#f3f4f6;
+      color:#0b1324;
+    }
+  
+/* --- COMBO: Opção 1 + 3 + caixa do filtro um pouco maior --- */
+.card .row4 {
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 1.3fr;
+}
+
+#btnFiltrarLucro, 
+#btnLucroAnual {
+    width: 100%;
+}
+
+.row4 > div:last-child {
+    grid-column: span 4;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#cardFiltroLucro .content {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+
+/* --- AJUSTES FINOS V2 --- */
+
+/* Aumenta mais a caixa do filtro */
+#cardFiltroLucro .content {
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+}
+
+/* Remove o botão "Aplicar filtro" (automatiza) */
+#btnFiltrarLucro {
+    display: none !important;
+}
+
+/* Botão Lucro Anual menor e mais elegante */
+#btnLucroAnual {
+    width: auto !important;
+    padding: 6px 18px !important;
+}
+
+/* Centralizar o único botão */
+.row4 > div:last-child {
+    grid-column: span 4;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* --- OPÇÃO B: Botões Carregar/Excluir verticais e caixa maior --- */
+
+/* Aumentar altura da lista de viagens */
+.saved {
+    max-height: 650px !important;
+}
+
+/* Alinhar botões verticalmente */
+.saved .it {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+}
+
+/* Deixar botões com largura total (fica bonito vertical) */
+.saved button {
+    width: 120px !important;
+}
+
+
+/* --- OPÇÃO C: Distribuir as pills igualmente, ocupando toda a linha --- */
+.footer-pills {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 10px !important;
+    width: 100%;
+}
+
+.footer-pills .pill {
+    width: 100% !important;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+}
+
+
+/* Ajuste fino: diminuir tamanho das colunas */
+.footer-pills .pill {
+    padding: 8px 10px !important;
+    font-size: 12.5px !important;
+}
+
+
+/* --- Padronização das colunas inferiores (estilo profissional) --- */
+.footer-pills .pill {
+    background: radial-gradient(circle at 0 0, rgba(34,197,94,.10), rgba(15,23,42,.95));
+    border: 1px solid rgba(34,197,94,.35) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #e5e7eb !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.6) !important;
+}
+
+/* Let pills breathe more evenly */
+.footer-pills {
+    gap: 12px !important;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
+}
+
+/* Icon dot style */
+.footer-pills .pill i {
+    background: #22c55e !important;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.25) !important;
+}
+
+/* Positive e Negative consistency */
+.footer-pills .pill.positive {
+    background: linear-gradient(135deg, rgba(21,128,61,.9), rgba(22,163,74,.9)) !important;
+}
+.footer-pills .pill.negative {
+    background: linear-gradient(135deg, rgba(185,28,28,.95), rgba(248,113,113,.9)) !important;
+}
+
+
+/* Mini pills nas viagens salvas */
+.saved-badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:4px;
+}
+.pill-mini{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:11px;
+  background:rgba(15,23,42,.9);
+  border:1px solid rgba(148,163,184,.5);
+}
+.pill-mini-positive{
+  background:linear-gradient(135deg,rgba(21,128,61,.9),rgba(22,163,74,.9));
+  border-color:rgba(34,197,94,.8);
+}
+.pill-mini-negative{
+  background:linear-gradient(135deg,rgba(185,28,28,.95),rgba(248,113,113,.9));
+  border-color:rgba(248,113,113,.9);
+}
+
+
+/* --- Afinar linhas das pills (deixar mais slim) --- */
+.pill {
+    padding: 6px 12px !important;
+    border-radius: 10px !important;
+}
+
+.footer-pills {
+    gap: 8px !important;
+}
+
+.footer-pills .pill {
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+}
+
+
+/* --- Afinar ainda mais as pills --- */
+.pill, .footer-pills .pill {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+}
+.footer-pills {
+    gap: 6px !important;
+}
+
+</style>
+
+</head>
+<body> <div class="wrap"> <div class="top"> <div class="brand"> <div class="logo" aria-hidden="true"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo"> <path d="M3 7h10v8H3z"/> <path d="M13 9h4l3 3v3h-7z"/> <circle cx="7" cy="17" r="2"/> <circle cx="17" cy="17" r="2"/> <path d="M5 7V5h5" /> </svg> </div> <div> <h1>C A Rodrigues Transportes — Sistema de Lançamentos de Viagens</h1> <div class="subtitle">Layout com visual simples, estilo (fretes + despesas)</div> </div> </div> <div class="btns"> <button id="exemplo">Preencher exemplo</button> <button id="novo">Nova viagem</button> <button id="salvar" class="primary">Salvar</button> <button id="csv">Exportar CSV</button> <button id="pdf">Gerar PDF</button> </div> </div> <div class="grid"> <div class="card" id="printArea"> <h2><span class="chip"><i></i>Dados da Viagem</span></h2> <div class="content"> <div class="row"> <div><label>Motorista</label><input id="motorista" placeholder="Ex: Rafael"></div> <div><label>Saída</label><input type="date" id="saida"></div> <div><label>Chegada</label><input type="date" id="chegada"></div> </div> <div class="row4"> <div><label>KM Inicial</label><input id="kmInicial" inputmode="numeric" placeholder="Ex.: 804000"></div> <div><label>KM Final (auto)</label><input id="kmFinalAuto" disabled></div> <div><label>Total Litros (auto)</label><input id="litrosTotal" disabled></div> <div><label>Custo Diesel (auto)</label><input id="custoDieselTotal" disabled></div> </div> <div class="bar"></div> <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"> <label class="chip"><i></i>Fretes</label> <div class="actions"> <button id="addFrete">Adicionar frete</button> </div> </div> <div id="fretes" class="list"></div> <div class="bar"></div> <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"> <label class="chip"><i></i>Despesas</label> <div class="actions"> <button id="addDesp">Adicionar despesa</button> </div> </div> <div id="despesas" class="list"></div> <div class="bar"></div> <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"> <label class="chip"><i></i>Abastecimentos</label> <div class="actions"> <button id="addAbast">Adicionar abastecimento</button> </div> </div> <div class="abast-wrap"> <div id="abastecimentos" class="list"></div> </div> <div class="hint">Layout em blocos que imitam linhas de tabela, ideal para impressão.</div> <div class="bar"></div> <label>Observações</label> <textarea id="obs" placeholder="Anotações gerais, ocorrências, etc."></textarea> <div class="footer-pills" id="pills"></div> </div> </div> <div>
+        <div class="card"> 
+          <h2><span class="chip"><i></i>Viagens Salvas</span></h2> 
+          <div class="content"> 
+            <input id="q" placeholder="Filtrar por motorista ou data"> 
+            <div style="height:4px"></div> 
+            <div class="saved" id="saved"></div> 
+          </div> 
+        </div> 
+
+        <div class="card" id="cardFiltroLucro" style="margin-top:12px"> 
+          <h2><span class="chip"><i></i>Filtro de Lucro por Motorista / Mês / Ano</span></h2> 
+          <div class="content"> 
+            <div class="row4">
+              <div>
+                <label>Motorista</label>
+                <select id="filtroMotorista">
+                  <option value="">Selecione</option>
+                </select>
+              </div>
+              <div>
+                <label>Mês</label>
+                <select id="filtroMes">
+                  <option value="">Todos</option>
+                  <option value="1">Janeiro</option>
+                  <option value="2">Fevereiro</option>
+                  <option value="3">Março</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Maio</option>
+                  <option value="6">Junho</option>
+                  <option value="7">Julho</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Setembro</option>
+                  <option value="10">Outubro</option>
+                  <option value="11">Novembro</option>
+                  <option value="12">Dezembro</option>
+                </select>
+              </div>
+              <div>
+                <label>Ano</label>
+                <select id="filtroAno">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:end">
+                <button id="btnFiltrarLucro" class="primary">Aplicar filtro</button>
+              </div>
+            </div>
+
+            <div id="resultadoFiltro" class="footer-pills"></div>
+          </div> 
+        </div>
+      </div> </div> </div> <!-- MESMOS SCRIPTS E LÓGICA DO SEU ARQUIVO ORIGINAL --> <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script> <script> const $ = sel => document.querySelector(sel); const uid = () => Math.random().toString(36).slice(2,10); const num = v => { if(typeof v === 'number') return v; if(v === null || v === undefined || v === '') return 0; const s = String(v).replace(/\./g,'').replace(',', '.'); const n = parseFloat(s); return isNaN(n) ? 0 : n; }; 
+const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fmtDate = iso => {
+  if(!iso) return '';
+  const parts = String(iso).split('-');
+  if(parts.length !== 3) return iso;
+  const [y,m,d] = parts;
+  return `${d}/${m}/${y}`;
+};
+ let trips = []; const loadTrips = () => { try{ trips = JSON.parse(localStorage.getItem('carodrigues_trips_html') || '[]'); if(!Array.isArray(trips)) trips = []; }catch(e){ console.error('Erro ao carregar viagens do navegador:', e); trips = []; } }; const saveTrips = () => { try{ localStorage.setItem('carodrigues_trips_html', JSON.stringify(trips)); }catch(e){ console.error('Erro ao salvar viagens no navegador:', e); alert('Não consegui salvar as viagens no navegador. Mas os lançamentos dessa tela continuam funcionando normalmente.'); } }; const state = { id: uid(), motorista:'', saida:'', chegada:'', fretes:[{id:uid(), origem:'', destino:'', valor:0}], despesas:[{id:uid(), descricao:'Comissão', valor:0}, {id:uid(), descricao:'Pedágio', valor:0}], abastecimentos:[{id:uid(), data:'', local:'', hodometro:0, litros:0, valor:0}], kmInicial:0, obs:'' }; function pricePerL(a){ return (num(a.litros) > 0) ? (num(a.valor)/num(a.litros)) : 0; } /* ------ Fretes ------ */ function renderFretes(){ const wrap = $('#fretes'); wrap.innerHTML=''; state.fretes.forEach((f, idx)=>{ const row = document.createElement('div'); row.className='item'; row.dataset.id=f.id; row.innerHTML = ` <div><label>Origem</label><input data-k="origem"></div> <div><label>Destino</label><input data-k="destino"></div> <div><label>Valor (R$)</label><input inputmode="decimal" data-k="valor"></div> <div style="display:flex;align-items:center;justify-content:center">${state.fretes.length>1?'<button class="ghost" data-del="1">🗑️</button>':''}</div> `; row.querySelector('[data-k="origem"]').value = f.origem||''; row.querySelector('[data-k="destino"]').value = f.destino||''; row.querySelector('[data-k="valor"]').value = f.valor||''; row.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('input', e=>{ const k = e.target.dataset.k; f[k] = (k==='valor') ? num(e.target.value) : e.target.value; updateTotals(); }); }); const del = row.querySelector('button[data-del]'); if(del){ del.onclick = ()=>{ state.fretes.splice(idx,1); renderFretes(); updateTotals(); }; } wrap.appendChild(row); }); } function addFrete(){ state.fretes.push({id:uid(), origem:'', destino:'', valor:0}); renderFretes(); updateTotals(); } /* ------ Despesas ------ */ function renderDespesas(){ const wrap = $('#despesas'); wrap.innerHTML=''; state.despesas.forEach((d, idx)=>{ const row = document.createElement('div'); row.className='item-desp'; row.dataset.id=d.id; row.innerHTML = ` <div><label>Descrição</label><input data-k="descricao"></div> <div><label>Valor (R$)</label><input inputmode="decimal" data-k="valor"></div> <div style="display:flex;align-items:center;justify-content:center">${state.despesas.length>1?'<button class="ghost" data-del="1">🗑️</button>':''}</div> `; row.querySelector('[data-k="descricao"]').value = d.descricao||''; row.querySelector('[data-k="valor"]').value = d.valor||''; row.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('input', e=>{ const k = e.target.dataset.k; d[k] = (k==='valor') ? num(e.target.value) : e.target.value; updateTotals(); }); }); const del = row.querySelector('button[data-del]'); if(del){ del.onclick = ()=>{ state.despesas.splice(idx,1); renderDespesas(); updateTotals(); }; } wrap.appendChild(row); }); } function addDesp(){ state.despesas.push({id:uid(), descricao:'', valor:0}); renderDespesas(); updateTotals(); } /* ------ Abastecimentos ------ */ function makeAbRow(a, idx){ const row = document.createElement('div'); row.className='item-abast'; row.dataset.id = a.id; row.innerHTML = ` <div><label>Data</label><input type="date" data-k="data"></div> <div><label>Local</label><input data-k="local" placeholder="Posto, cidade..."></div> <div><label>Hodômetro (km)</label><input inputmode="numeric" data-k="hodometro"></div> <div><label>Litros</label><input inputmode="decimal" data-k="litros"></div> <div><label>Valor (R$)</label><input inputmode="decimal" data-k="valor"></div> <div><label>Preço/L (auto)</label><input data-k="precoL" disabled></div> <div><label>Percurso (km)</label><input data-k="percurso" disabled></div> <div><label>Média seg. (km/L)</label><input data-k="media" disabled></div> <div style="display:flex;align-items:center;justify-content:center"> ${state.abastecimentos.length>1?'<button class="ghost" data-del="1">🗑️</button>':''} </div> `; row.querySelector('[data-k="data"]').value = a.data || ''; row.querySelector('[data-k="local"]').value = a.local || ''; row.querySelector('[data-k="hodometro"]').value = a.hodometro || ''; row.querySelector('[data-k="litros"]').value = a.litros || ''; row.querySelector('[data-k="valor"]').value = a.valor || ''; row.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('input', (e)=>{ const k = e.target.dataset.k; const v = (k==='hodometro'||k==='litros'||k==='valor') ? num(e.target.value) : e.target.value; a[k] = v; recalcRow(idx); updateTotals(); }); }); const del = row.querySelector('button[data-del]'); if(del){ del.onclick = ()=>{ state.abastecimentos.splice(idx,1); rebuildAbast(); }; } return row; } function rebuildAbast(){ const list = $('#abastecimentos'); list.innerHTML=''; state.abastecimentos.forEach((a, i)=> list.appendChild(makeAbRow(a, i))); for(let i=0;i<state.abastecimentos.length;i++) recalcRow(i); updateTotals(); } function prevOdo(i){ return i===0 ? num(state.kmInicial) : num(state.abastecimentos[i-1].hodometro); } function recalcRow(i){ const a = state.abastecimentos[i]; const row = $('#abastecimentos').children[i]; if(!row) return; const percurso = Math.max(0, num(a.hodometro) - prevOdo(i)); const media = num(a.litros) > 0 ? (percurso / num(a.litros)) : 0; const precoL = pricePerL(a); row.querySelector('[data-k="percurso"]').value = percurso || 0; row.querySelector('[data-k="media"]').value = media ? media.toFixed(2) : ''; row.querySelector('[data-k="precoL"]').value = precoL ? brl(precoL) : ''; const hodInput = row.querySelector('[data-k="hodometro"]'); const next = state.abastecimentos[i+1]; const nextOdo = next ? num(next.hodometro) : Infinity; hodInput.classList.remove('warn-input'); if(num(a.hodometro) < prevOdo(i) || num(a.hodometro) > nextOdo){ hodInput.classList.add('warn-input'); } } function totals(){ const ab = state.abastecimentos; const totalFretes = state.fretes.reduce((s,f)=> s + (num(f.valor)||0), 0); const totalDespesas = state.despesas.reduce((s,d)=> s + (num(d.valor)||0), 0); const totalAbastValor = ab.reduce((s,a)=> s + (num(a.valor)||0), 0); const totalAbastLitros = ab.reduce((s,a)=> s + (num(a.litros)||0), 0); const kmFinal = ab.length>0 ? num(ab[ab.length-1].hodometro) : num(state.kmInicial); const distancia = Math.max(0, kmFinal - num(state.kmInicial)); const media = totalAbastLitros>0 ? distancia / totalAbastLitros : 0; const precoL = totalAbastLitros>0 ? totalAbastValor / totalAbastLitros : 0; const totalDespesasGeral = totalDespesas + totalAbastValor; const lucro = totalFretes - totalDespesasGeral; return { totalFretes, totalDespesas, totalAbastValor, totalAbastLitros, kmFinal, distancia, media, precoL, totalDespesasGeral, lucro }; } function updateTotals(){
+      const t = totals();
+      $('#kmFinalAuto').value = t.kmFinal || 0;
+      $('#litrosTotal').value = t.totalAbastLitros || 0;
+      $('#custoDieselTotal').value = t.totalAbastValor || 0;
+      const lucroPositivo = t.lucro >= 0;
+      const lucroClass = lucroPositivo ? 'positive' : 'negative';
+      const lucroLabel = lucroPositivo ? 'Lucro' : 'Prejuízo';
+      const lucroValor = lucroPositivo ? t.lucro : Math.abs(t.lucro);
+      $('#pills').innerHTML = `
+        <span class="pill"><i></i>Total Fretes: <b>${brl(t.totalFretes)}</b></span>
+        <span class="pill"><i></i>Despesas (sem diesel): <b>${brl(t.totalDespesas)}</b></span>
+        <span class="pill"><i></i>Diesel: <b>${brl(t.totalAbastValor)}</b></span>
+        <span class="pill ${lucroClass}"><i></i>${lucroLabel}: <b>${brl(lucroValor)}</b></span>
+        <span class="pill"><i></i>Distância: <b>${t.distancia} km</b></span>
+        <span class="pill"><i></i>Média geral: <b>${t.media.toFixed(2)} km/L</b></span>
+        <span class="pill"><i></i>Preço/L médio: <b>${brl(t.precoL||0)}</b></span>
+      `;
+} function bindBasics(){ $('#motorista').oninput = e=> state.motorista = e.target.value; $('#saida').oninput = e=> state.saida = e.target.value; $('#chegada').oninput = e=> state.chegada = e.target.value; $('#kmInicial').oninput = e=>{ state.kmInicial = num(e.target.value); for(let i=0;i<state.abastecimentos.length;i++) recalcRow(i); updateTotals(); }; $('#obs').oninput = e=> state.obs = e.target.value; } function addAbast(){ state.abastecimentos.push({id:uid(), data:'', local:'', hodometro:0, litros:0, valor:0}); rebuildAbast(); } function reset(){ Object.assign(state, { id: uid(), motorista:'', saida:'', chegada:'', fretes:[{id:uid(), origem:'', destino:'', valor:0}], despesas:[{id:uid(), descricao:'Comissão', valor:0}, {id:uid(), descricao:'Pedágio', valor:0}], abastecimentos:[{id:uid(), data:'', local:'', hodometro:0, litros:0, valor:0}], kmInicial:0, obs:'' }); $('#motorista').value=''; $('#saida').value=''; $('#chegada').value=''; $('#kmInicial').value=''; $('#obs').value=''; renderFretes(); renderDespesas(); rebuildAbast(); updateTotals(); } function fillExample(){ reset(); state.motorista='Rafael'; $('#motorista').value=state.motorista; state.saida='2025-11-06'; $('#saida').value=state.saida; state.chegada='2025-11-12'; $('#chegada').value=state.chegada; state.kmInicial=804009; $('#kmInicial').value=state.kmInicial; state.fretes=[ {id:uid(), origem:'Arapongas', destino:'São Paulo', valor:7000}, {id:uid(), origem:'Sumaré', destino:'Londrina', valor:3500}, ]; state.despesas=[ {id:uid(), descricao:'Comissão', valor:1000}, {id:uid(), descricao:'Descarga', valor:500}, {id:uid(), descricao:'Pedágio', valor:800}, {id:uid(), descricao:'ICMS + Seguro', valor:800} ]; state.abastecimentos=[ {id:uid(), data:'2025-11-08', local:'Posto Shell – SP', hodometro:804249, litros:240, valor:1350.00}, {id:uid(), data:'2025-11-10', local:'Posto BR – PR', hodometro:805554, litros:179, valor:944.36} ]; renderFretes(); renderDespesas(); rebuildAbast(); updateTotals(); } function persist(){ const idx = trips.findIndex(t => t.id === state.id); const copy = JSON.parse(JSON.stringify(state)); if(idx>=0) trips[idx] = copy; else trips.unshift(copy); saveTrips(); alert('Viagem salva!'); renderSaved(); atualizarFiltrosLucro(); aplicarFiltroLucro(); gerarRankingMotoristas(); } function csvEscape(s){ return '"' + String(s).replace(/"/g,'""') + '"'; } function exportCSV(){ const t = totals(); const ab = state.abastecimentos; const freteHeader = ['Frete #','Origem','Destino','Valor']; const despHeader = ['Despesa #','Descrição','Valor']; const abastHeader = ['Abastecimento #','Data','Local','Hodômetro','Percurso','Litros','Valor','Preço/L','Média seg.']; const head = [ ['Motorista', state.motorista], ['Saída', state.saida], ['Chegada', state.chegada], ['KM Inicial', state.kmInicial], ['KM Final', t.kmFinal], ['Distância', t.distancia], ['Litros Totais', t.totalAbastLitros], ['Custo Diesel Total', t.totalAbastValor], ['Preço/L médio', t.precoL], ['Total Fretes', t.totalFretes], ['Despesas (sem diesel)', t.totalDespesas], ['Diesel', t.totalAbastValor], ['Despesas (com diesel)', t.totalDespesasGeral], ['Lucro', t.lucro], ['Observações', state.obs||''] ]; const freteRows = state.fretes.map((f,i)=> [i+1, f.origem, f.destino, f.valor]); const despRows = state.despesas.map((d,i)=> [i+1, d.descricao, d.valor]); const abastRows = ab.map((a,i)=>{ const percurso = Math.max(0, num(a.hodometro) - (i===0? num(state.kmInicial) : num(ab[i-1].hodometro))); const precoL = pricePerL(a); const mediaSeg = num(a.litros)>0 ? (percurso/num(a.litros)) : 0; return [i+1, a.data, a.local, a.hodometro, percurso, a.litros, a.valor, precoL, mediaSeg]; }); const csv = head.map(r => r.map(csvEscape).join(';')).join('\n') + '\n\n' + freteHeader.map(csvEscape).join(';') + '\n' + freteRows.map(r => r.map(csvEscape).join(';')).join('\n') + '\n\n' + despHeader.map(csvEscape).join(';') + '\n' + despRows.map(r => r.map(csvEscape).join(';')).join('\n') + '\n\n' + abastHeader.map(csvEscape).join(';') + '\n' + abastRows.map(r => r.map(csvEscape).join(';')).join('\n'); const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=`Viagem_${state.motorista||'dados'}.csv`; a.click(); URL.revokeObjectURL(url); } async function exportPDF(){ const node = document.getElementById('printArea'); document.body.classList.add('pdf-light'); await new Promise(resolve => setTimeout(resolve, 40)); const canvas = await html2canvas(node, { scale: 1.2, backgroundColor: '#ffffff' }); const imgData = canvas.toDataURL('image/jpeg', 0.93); document.body.classList.remove('pdf-light'); const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation:'landscape', unit:'pt', format:'a4' }); const pageWidth = pdf.internal.pageSize.getWidth(); const pageHeight = pdf.internal.pageSize.getHeight(); const ratio = Math.min(pageWidth/canvas.width, pageHeight/canvas.height); const w = canvas.width * ratio; const h = canvas.height * ratio; const x = (pageWidth - w)/2; const y = (pageHeight - h)/2; pdf.addImage(imgData, 'JPEG', x, y, w, h, undefined, 'FAST'); pdf.save(`Fechamento_${state.motorista||'viagem'}.pdf`); } 
+function renderSaved(){
+      const list = $('#saved');
+      list.innerHTML='';
+      const q = ($('#q').value||'').trim().toLowerCase();
+
+      const arr = trips.filter(t => 
+        !q ||
+        (t.motorista||'').toLowerCase().includes(q) ||
+        String(t.saida||'').includes(q) ||
+        String(t.chegada||'').includes(q)
+      );
+
+      if(arr.length===0){
+        list.innerHTML = '<div class="muted">Nenhuma viagem salva ainda.</div>';
+        return;
+      }
+
+      arr.forEach(t=>{
+        const fretes = (t.fretes||[]).reduce((s,f)=> s + (num(f.valor)||0), 0);
+        const despesas = (t.despesas||[]).reduce((s,d)=> s + (num(d.valor)||0), 0);
+        const diesel = (t.abastecimentos||[]).reduce((s,a)=> s + (num(a.valor)||0), 0);
+        const lucro = fretes - (despesas + diesel);
+
+        if(!(t.motorista || fretes || despesas || diesel)){
+          return;
+        }
+
+        const saidaFmt = fmtDate(t.saida||'');
+        const chegadaFmt = fmtDate(t.chegada||'');
+
+        const fretesFmt = brl(fretes);
+        const despesasGeral = despesas + diesel;
+        const despesasFmt = brl(despesasGeral);
+        const lucroLabel = lucro >= 0 ? 'Lucro' : 'Prejuízo';
+        const lucroValorFmt = brl(Math.abs(lucro));
+        const lucroClass = lucro >= 0 ? 'pill-mini-positive' : 'pill-mini-negative';
+
+        const el = document.createElement('div');
+        el.className='it';
+        el.innerHTML = `
+          <div>
+            <div style="font-weight:700">${t.motorista||''}</div>
+            <div class="muted">${saidaFmt} → ${chegadaFmt}</div>
+            <div class="saved-badges">
+              <span class="pill-mini">Fretes: <b>${fretesFmt}</b></span>
+              <span class="pill-mini">Desp+Diesel: <b>${despesasFmt}</b></span>
+              <span class="pill-mini ${lucroClass}">${lucroLabel}: <b>${lucroValorFmt}</b></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button data-load="${t.id}">Carregar</button>
+            <button data-del="${t.id}" class="danger">Excluir</button>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+
+      list.querySelectorAll('button[data-load]').forEach(b=> b.onclick = ()=>{
+        const id = b.getAttribute('data-load');
+        const t = trips.find(x=> x.id===id);
+        if(!t) return;
+        Object.assign(state, JSON.parse(JSON.stringify(t)));
+        $('#motorista').value=state.motorista||'';
+        $('#saida').value=state.saida||'';
+        $('#chegada').value=state.chegada||'';
+        $('#kmInicial').value=state.kmInicial||'';
+        $('#obs').value=state.obs||'';
+        renderFretes();
+        renderDespesas();
+        rebuildAbast();
+        updateTotals();
+      });
+
+      list.querySelectorAll('button[data-del]').forEach(b=> b.onclick = ()=>{
+        const id = b.getAttribute('data-del');
+        trips = trips.filter(x=> x.id!==id);
+        saveTrips();
+        renderSaved();
+        atualizarFiltrosLucro();
+        aplicarFiltroLucro();
+        gerarRankingMotoristas();
+      });
+}
+    /* --------- NOVO: FILTRO DE LUCRO + RANKING --------- */
+    function atualizarFiltrosLucro(){
+      const selMot = $('#filtroMotorista');
+      const selAno = $('#filtroAno');
+      if(!selMot || !selAno) return;
+
+      const motoristas = [...new Set(trips.map(t => t.motorista).filter(x => x))].sort();
+      const anos = [...new Set(trips.map(t => (t.saida||'').slice(0,4)).filter(x => x))].sort();
+
+      selMot.innerHTML = '<option value="">Selecione</option>' +
+        motoristas.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      selAno.innerHTML = '<option value="">Todos</option>' +
+        anos.map(a => `<option value="${a}">${a}</option>`).join('');
+    }
+
+    function aplicarFiltroLucro(){
+      const mot = $('#filtroMotorista')?.value || '';
+      const mes = $('#filtroMes')?.value || '';
+      const ano = $('#filtroAno')?.value || '';
+      const box = $('#resultadoFiltro');
+      if(!box) return;
+
+      if(!mot){
+        box.innerHTML = '<span class="muted">Selecione um motorista para ver o lucro.</span>';
+        return;
+      }
+
+      const filtradas = trips.filter(t => {
+        if(t.motorista !== mot) return false;
+        const data = t.saida || '';
+        if(!data) return false;
+        const anoViagem = data.slice(0,4);
+        const mesViagem = parseInt(data.slice(5,7));
+        if(ano && anoViagem !== ano) return false;
+        if(mes && mesViagem != mes) return false;
+        return true;
+      });
+
+      let fretesTotal = 0;
+      let despesasTotal = 0;
+      let dieselTotal = 0;
+
+      filtradas.forEach(t => {
+        fretesTotal += t.fretes?.reduce((s,f)=>s+num(f.valor),0) || 0;
+        despesasTotal += t.despesas?.reduce((s,d)=>s+num(d.valor),0) || 0;
+        dieselTotal += t.abastecimentos?.reduce((s,a)=>s+num(a.valor),0) || 0;
+      });
+
+      const lucro = fretesTotal - (despesasTotal + dieselTotal);
+
+      if(filtradas.length === 0){
+        box.innerHTML = '<span class="muted">Nenhuma viagem encontrada nesse período.</span>';
+        return;
+      }
+
+      box.innerHTML = `
+        <span class="pill"><i></i>Fretes: <b>${brl(fretesTotal)}</b></span>
+        <span class="pill"><i></i>Despesas: <b>${brl(despesasTotal)}</b></span>
+        <span class="pill"><i></i>Diesel: <b>${brl(dieselTotal)}</b></span>
+        <span class="pill ${lucro >= 0 ? 'positive' : 'negative'}">
+          <i></i>${lucro >= 0 ? 'Lucro' : 'Prejuízo'}: <b>${brl(Math.abs(lucro))}</b>
+        </span>
+      `;
+    }
+
+    function gerarRankingMotoristas(){
+      const mes = $('#filtroMes')?.value || '';
+      const ano = $('#filtroAno')?.value || '';
+      const box = $('#rankingMotoristas');
+      if(!box) return;
+
+      const filtradas = trips.filter(t => {
+        const data = t.saida || '';
+        if(!data) return false;
+        const anoViagem = data.slice(0,4);
+        const mesViagem = parseInt(data.slice(5,7));
+        if(ano && anoViagem !== ano) return false;
+        if(mes && mesViagem != mes) return false;
+        return true;
+      });
+
+      const agg = {};
+      filtradas.forEach(t => {
+        const mot = t.motorista || 'Sem motorista';
+        if(!agg[mot]) agg[mot] = {fretes:0, despesas:0, diesel:0};
+        agg[mot].fretes += t.fretes?.reduce((s,f)=>s+num(f.valor),0) || 0;
+        agg[mot].despesas += t.despesas?.reduce((s,d)=>s+num(d.valor),0) || 0;
+        agg[mot].diesel += t.abastecimentos?.reduce((s,a)=>s+num(a.valor),0) || 0;
+      });
+
+      const ranking = Object.entries(agg).map(([mot, vals]) => {
+        const lucro = vals.fretes - (vals.despesas + vals.diesel);
+        return {motorista: mot, ...vals, lucro};
+      }).sort((a,b) => b.lucro - a.lucro);
+
+      if(ranking.length === 0){
+        box.innerHTML = '<div class="muted">Nenhuma viagem no período selecionado.</div>';
+        return;
+      }
+
+      box.innerHTML = '';
+      ranking.forEach((r, idx) => {
+        const el = document.createElement('div');
+        el.className = 'it';
+        el.innerHTML = `
+          <div>
+            <div style="font-weight:700">#${idx+1} — ${r.motorista}</div>
+            <div class="muted">
+              Fretes: ${brl(r.fretes)} | Desp+Diesel: ${brl(r.despesas + r.diesel)}
+            </div>
+          </div>
+          <div class="muted" style="font-weight:700;color:${r.lucro>=0 ? '#bbf7d0' : '#fecaca'}">
+            ${r.lucro>=0?'Lucro':'Prejuízo'}: ${brl(Math.abs(r.lucro))}
+          </div>
+        `;
+        box.appendChild(el);
+      });
+    }
+
+    function initFiltrosLucro(){
+      const btn = $('#btnFiltrarLucro');
+      if(btn){
+        btn.onclick = () => {
+          aplicarFiltroLucro();
+          gerarRankingMotoristas();
+        };
+      }
+      const selMot = $('#filtroMotorista');
+      const selMes = $('#filtroMes');
+      const selAno = $('#filtroAno');
+
+      if(selMot) selMot.onchange = aplicarFiltroLucro;
+      if(selMes) selMes.onchange = () => {
+        aplicarFiltroLucro();
+        gerarRankingMotoristas();
+      };
+      if(selAno) selAno.onchange = () => {
+        aplicarFiltroLucro();
+        gerarRankingMotoristas();
+      };
+    }
+    /* --------- FIM: FILTRO DE LUCRO + RANKING --------- */
+
+ $('#addFrete').onclick = addFrete; $('#addDesp').onclick = addDesp; $('#addAbast').onclick = addAbast; $('#novo').onclick = reset; $('#exemplo').onclick = fillExample; $('#salvar').onclick = persist; $('#csv').onclick = exportCSV; $('#pdf').onclick = exportPDF; $('#q').oninput = renderSaved; bindBasics(); loadTrips(); renderSaved(); renderFretes(); renderDespesas(); rebuildAbast(); updateTotals(); atualizarFiltrosLucro(); initFiltrosLucro(); aplicarFiltroLucro(); gerarRankingMotoristas(); </script>
+</body>
+</html>
